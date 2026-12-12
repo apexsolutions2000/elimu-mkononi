@@ -100,6 +100,7 @@ footer .cp{font-size:12px;opacity:.7;margin-top:6px}
 .sc button{flex:none}
 .sc .n{font-weight:800;color:var(--navy);font-size:15.5px}
 .sc .m{font-size:13.5px;color:var(--mute)}
+.sc .m .lg{display:block;white-space:nowrap}
 .sc .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .sc button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--green);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 
@@ -294,7 +295,7 @@ function render(){const L=t();document.documentElement.lang=lang;
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('inc').innerHTML=L.inc.map(x=>Array.isArray(x)?`<li><span><b>${esc(x[0])}</b> ${esc(x[1])}</span></li>`:`<li>${esc(x)}</li>`).join('');
  const fs=Object.keys(CAT).sort();const EX={'2':'FTNA','4':'CSEE','6':'ACSEE'};$('ftabs').innerHTML=fs.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===cf}"><b>${esc(L.cForm+f)}</b><small>${EX[f]}</small></button>`).join('');
- const card=([n,q,p],f,hit,showF)=>{const k=f+'|'+n,fr=FR[k];return `<div class="sc${fr?' fr':''}"><div class="t"><div class="n">${esc(n)}${showF?`<span class="fm">${esc(L.cForm+f)}</span>`:''}</div><div class="m"><span class="nw">${q.toLocaleString('en-US')} ${esc(L.cQ)}</span> · <span class="nw">${p} ${esc(L.cPg)}</span>${n==='Islamic Knowledge'?esc(L.islam):''}</div>${hit?`<div class="hit">${esc(L.qTop)}${esc(hit)}</div>`:''}</div><button type="button" data-f="${f}" data-s="${esc(n)}" data-h="${esc(hit||'')}"${fr?' class="fb"':''}>${esc(fr?L.getFree:L.cBuy)}</button></div>`};
+ const card=([n,q,p],f,hit,showF)=>{const k=f+'|'+n,fr=FR[k];return `<div class="sc${fr?' fr':''}"><div class="t"><div class="n">${esc(n)}${showF?`<span class="fm">${esc(L.cForm+f)}</span>`:''}</div><div class="m"><span class="nw">${q.toLocaleString('en-US')} ${esc(L.cQ)}</span> · <span class="nw">${p} ${esc(L.cPg)}</span>${n==='Islamic Knowledge'?`<span class="lg">${esc(L.islam.replace(/^ · /,''))}</span>`:''}</div>${hit?`<div class="hit">${esc(L.qTop)}${esc(hit)}</div>`:''}</div><button type="button" data-f="${f}" data-s="${esc(n)}" data-h="${esc(hit||'')}"${fr?' class="fb"':''}>${esc(fr?L.getFree:L.cBuy)}</button></div>`};
  const qv=$('q').value.trim(),qq=norm(qv);$('q').placeholder=L.qPh;$('q').setAttribute('aria-label',L.qPh);$('qX').hidden=!qv;$('ftabs').hidden=!!qq;
  if(qq){const ws=qq.split(' ').filter(Boolean),res=[];
   Object.keys(CAT).sort().forEach(f=>CAT[f].forEach(it=>{const n=it[0],nm=norm(n+' '+(SWN[n]||''));let hit='';
