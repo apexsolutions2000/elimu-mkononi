@@ -350,7 +350,7 @@ render();
 <script>
 (function(){if(!/github\.io$|apexsolutionstz\.co\.tz$/.test(location.hostname))return;
  let up=true;try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem('emVisit')===d)up=false;else localStorage.setItem('emVisit',d)}catch(e){}
- fetch('https://api.counterapi.dev/v1/elimumkononi/visits'+(up?'/up':'')).then(r=>r.json()).then(j=>{const n=+j.count||0;if(n>=100){document.getElementById('visN').textContent=n.toLocaleString('en-US');document.getElementById('vis').classList.add('on')}}).catch(()=>{});
+ fetch('https://abacus.jasoncameron.dev/'+(up?'hit':'get')+'/elimumkononi-site/visits').then(r=>r.json()).then(j=>{const n=+j.value||0;if(n>=1){document.getElementById('visN').textContent=n.toLocaleString('en-US');document.getElementById('vis').classList.add('on')}}).catch(()=>{});
 })();
 </script>
 </body>
