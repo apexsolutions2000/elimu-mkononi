@@ -44,7 +44,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
 
-.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:clamp(34px,7vw,70px) 0 clamp(30px,6vw,56px)}
+.hero{background:linear-gradient(160deg,rgba(27,42,85,.8),rgba(30,50,100,.64)),url(img/class-m.webp) center 60%/cover,var(--navy);color:#fff;padding:clamp(34px,7vw,70px) 0 clamp(30px,6vw,56px)}
 
 .hero h1{margin:10px 0 12px;font-size:clamp(30px,6vw,50px);line-height:1.08;text-wrap:balance}
 
@@ -220,6 +220,7 @@ dialog.pk::backdrop{background:rgba(15,22,45,.6)}
 [hidden]{display:none!important}
 .bt{display:flex;align-items:baseline;gap:16px;line-height:1.15}.bt small{font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.8}
 @media(max-width:600px){.bt{flex-direction:column;align-items:flex-start;gap:2px}.bt small{font-size:11px}}
+@media(min-width:900px){.hero{background:linear-gradient(160deg,rgba(27,42,85,.82),rgba(30,50,100,.6)),url(img/class.webp) center 60%/cover,var(--navy)}}
 </style>
 </head>
 <body>
