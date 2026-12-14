@@ -83,8 +83,6 @@ footer{background:#141e3d;color:#c6cfe4;text-align:center;padding:18px 16px 16px
 footer .brand{justify-content:center;color:#fff;margin-bottom:4px}
 footer .fwa{display:inline-block;margin-top:0;color:#c6cfe4;font-size:14px;text-decoration:none}
 footer .fwa:hover{color:#fff}
-.vis{display:none;margin-top:4px;font-size:13px;opacity:.75}
-.vis.on{display:block}
 footer .cp{font-size:12px;opacity:.7;margin-top:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -258,7 +256,7 @@ footer .bt{align-items:center}
 
 <footer><div class="brand"><span class="bt">ELIMU MKONONI<small data-t="by"></small></span></div>
 <a class="fwa" href="https://wa.me/255626869909" target="_blank" rel="noopener" data-t="fWa"></a>
-<div class="vis" id="vis"><b id="visN"></b> <span data-t="vis"></span><span id="visB" hidden> (<b id="visU"></b> <span data-t="visU"></span>)</span></div>
+
 <div class="cp" data-t="cp">© 2026 Apex Solutions · Haki Zote Zimehifadhiwa</div></footer>
 <div class="shs" id="shs" role="dialog" aria-modal="true" aria-labelledby="shsT"><div class="shc"><button type="button" class="x" id="shsX">×</button><h3 id="shsT" data-t="shareB"></h3><input id="shsU" readonly aria-label="Link"><div class="row"><a class="btn wa" id="shsW" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn cpy" id="shsC" data-t="copyL"></button></div><div class="ok" id="shsOk" aria-live="polite"></div></div></div>
 
@@ -358,13 +356,6 @@ document.querySelector('.seg').addEventListener('click',()=>{if($('pk').open)pk(
 render();
 </script>
 
-<script>
-(function(){if(!/github\.io$|apexsolutionstz\.co\.tz$/.test(location.hostname))return;
- let up=true,nu=false;try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem('emVisit')===d)up=false;else localStorage.setItem('emVisit',d);if(!localStorage.getItem('emUser')){nu=true;localStorage.setItem('emUser','1')}}catch(e){}
- const A='https://abacus.jasoncameron.dev/',f=n=>(+n||0).toLocaleString('en-US'),J=u=>fetch(u).then(r=>r.ok?r.json():{value:0}).catch(()=>({value:0}));
- Promise.all([J(A+(up?'hit':'get')+'/elimumkononi-site/visits'),J(A+(nu?'hit':'get')+'/elimumkononi-site/users')]).then(([v,u])=>{const n=+v.value||0,m=+u.value||0;if(n<1)return;document.getElementById('visN').textContent=f(n);if(m>=1){document.getElementById('visU').textContent=f(m);document.getElementById('visB').hidden=false}document.getElementById('vis').classList.add('on')});
-})();
-</script>
 <script>
 /* private anonymous counts (visits, subjects opened, orders, free copies, shares) */
 (function(){var K='sb_publishable_lTJvAwVOETgnRlwsRXHoLg_4_NeOSTA',U='https://pqzjfqyqvbtgoaqkorup.supabase.co/rest/v1/stat_events';
