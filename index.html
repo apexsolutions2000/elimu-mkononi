@@ -365,5 +365,9 @@ render();
  Promise.all([J(A+(up?'hit':'get')+'/elimumkononi-site/visits'),J(A+(nu?'hit':'get')+'/elimumkononi-site/users')]).then(([v,u])=>{const n=+v.value||0,m=+u.value||0;if(n<1)return;document.getElementById('visN').textContent=f(n);if(m>=1){document.getElementById('visU').textContent=f(m);document.getElementById('visB').hidden=false}document.getElementById('vis').classList.add('on')});
 })();
 </script>
+<script>
+/* private visit count (anonymous, once per browser session) */
+(function(){try{if(sessionStorage.getItem('vc_p'))return;sessionStorage.setItem('vc_p','1');var K='sb_publishable_lTJvAwVOETgnRlwsRXHoLg_4_NeOSTA';fetch('https://pqzjfqyqvbtgoaqkorup.supabase.co/rest/v1/stat_events',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:'elimu',kind:'visit'}),keepalive:true}).catch(function(){})}catch(e){}})();
+</script>
 </body>
 </html>
