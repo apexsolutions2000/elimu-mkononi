@@ -223,7 +223,8 @@ dialog.pk::backdrop{background:rgba(15,22,45,.6)}
 @media(min-width:900px){.hero{background:linear-gradient(160deg,rgba(27,42,85,.82),rgba(30,50,100,.6)),url(img/class.webp) center 60%/cover,var(--navy)}}
 footer .bt{align-items:center}
 </style>
-</head>
+<style>.cta2{margin-top:16px}.cta2 .go{display:block;text-align:center;font-weight:800;border-radius:14px;padding:15px;font-size:17px;text-decoration:none;background:#F5A623;color:#1b2a55}.cta2 .fh{margin:14px 0 8px;color:#fff;font-weight:700;font-size:15px;text-align:center}.cta2 .fbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cta2 .fb{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:14px;padding:14px 8px;background:#25D366;color:#fff;cursor:pointer}.cta2 p{margin:10px 0 0;color:#dbe2f2;font-size:14px;text-align:center}
+.sbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dde;padding:10px 14px;z-index:50;display:flex;gap:10px;align-items:center}.sbar span{flex:1;font-size:14px;font-weight:700;color:#1b2a55}.sbar a{background:#25D366;color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none}footer{padding-bottom:84px}</style></head>
 <body>
 <noscript><p style="margin:0;padding:12px 16px;background:#fff6e3;color:#1c2233;text-align:center">Washa JavaScript ili kuona masomo na kuagiza. · Please enable JavaScript to see the subjects and order.</p></noscript>
 <header class="top"><div class="wrap">
@@ -237,12 +238,9 @@ footer .bt{align-items:center}
 <div class="stats"><div><b>24</b><span data-t="st1"></span></div><div><b data-t="st3b">Majibu</b><span data-t="st3"></span></div><div><b>TSh 2,000</b><span data-t="st2"></span></div></div>
 
 
-</div></section>
+<div class="cta2"><a class="go" href="#cat" data-t="ctaGo"></a><div class="fh" data-t="ctaFreeH"></div><div class="fbs"><button type="button" class="fb" data-f="2" data-s="Bible Knowledge">Bible Knowledge</button><button type="button" class="fb" data-f="2" data-s="Islamic Knowledge">Islamic Knowledge</button></div><p data-t="ctaNote"></p></div></div></section>
 
-<section class="price"><div class="wrap">
-<h2 data-t="incH"></h2>
-<ul class="inc" id="inc"></ul>
-</div></section>
+
 
 <section class="cat" id="cat"><div class="wrap">
 <h2 data-t="catH"></h2><p class="lead" data-t="catP"></p>
@@ -254,6 +252,11 @@ footer .bt{align-items:center}
 
 
 
+<section class="price"><div class="wrap">
+<h2 data-t="incH"></h2>
+<ul class="inc" id="inc"></ul>
+</div></section>
+<div class="sbar"><span data-t="barQ"></span><a href="https://wa.me/255626869909" target="_blank" rel="noopener">WhatsApp</a></div>
 <footer><div class="brand"><span class="bt">ELIMU MKONONI<small data-t="by"></small></span></div>
 <a class="fwa" href="https://wa.me/255626869909" target="_blank" rel="noopener" data-t="fWa"></a>
 
@@ -274,13 +277,13 @@ const TOP={"2|Agriculture":{"i":"img/s/f2_agriculture.jpg","t":[["Farm Tools, Po
 const SWN={"Agriculture": "Kilimo", "Basic Mathematics": "Hisabati Hesabu", "Bible Knowledge": "Biblia Maarifa ya Biblia Dini", "Biology": "Baiolojia", "Book Keeping": "Utunzaji wa Hesabu Uhasibu", "Chemistry": "Kemia", "Civics": "Uraia", "Commerce": "Biashara", "English Language": "Kiingereza", "Food & Human Nutrition": "Chakula na Lishe", "Geography": "Jiografia", "History": "Historia", "Information & Computer Studies": "Kompyuta TEHAMA ICT", "Islamic Knowledge": "Elimu ya Dini ya Kiislamu Uislamu Dini", "Kiswahili": "Swahili", "Physics": "Fizikia", "Additional Mathematics": "Hisabati ya Ziada Hesabu", "Literature in English": "Fasihi ya Kiingereza", "Accountancy": "Uhasibu", "Advanced Mathematics": "Hisabati ya Juu Hesabu", "Basic Applied Mathematics": "Hisabati Tumizi BAM Hesabu", "Computer Science": "Sayansi ya Kompyuta Kompyuta", "Divinity": "Theolojia Dini Biblia", "Economics": "Uchumi"};
 const FR={'2|Bible Knowledge':[['dFree','files/Elimu Mkononi - Form 2 Bible Knowledge - Free copy.pdf']],'2|Islamic Knowledge':[['dFreeEn','files/Elimu Mkononi - Form 2 Islamic Knowledge - Free copy.pdf'],['dFreeSw','files/Elimu Mkononi - Form 2 Islamic Knowledge Kiswahili - Nakala ya bure.pdf']]};
 const T={
-sw:{h1:'Jiandae kwa mitihani ya taifa kwa uhakika zaidi',heroP:'Jipatie PDF za maswali ya mitihani ya taifa iliyopita, zikiwa na majibu na maelezo, kwa masomo ya Form 2, Form 4 na Form 6. Zinatumwa moja kwa moja kupitia WhatsApp yako.',st1:'Masomo',st2:'Kwa Kila Somo',st3b:'Majibu',st3:'Na Maelezo Yake',
-incH:'Unachopata:',
+sw:{h1:'Jiandae kwa mitihani ya taifa kwa uhakika zaidi',heroP:'Jipatie PDF za Maswali na Majibu, pamoja na maelezo, kwa masomo ya Form 2, Form 4 na Form 6. Zinatumwa moja kwa moja kupitia WhatsApp yako.',st1:'Masomo',st2:'Kwa Kila Somo',st3b:'Majibu',st3:'Na Maelezo Yake',
+ctaGo:'Chagua somo lako ↓',ctaFreeH:'Pakua somo bure:',ctaNote:'Jaribu kwanza bure, kisha nunua masomo mengine kwa TSh 2,000 kila moja.',barQ:'Una swali au unataka kuagiza?',incH:'Unachopata:',
 inc:['Maswali yamepangwa kwa Topics, wastani wa maswali 440 (Form 2), 660 (Form 4) na 1,000 (Form 6) kwa kila somo','Majibu na maelezo yake yako kwenye ukurasa unaofuata kila ukurasa wa maswali','Nafasi ya kuandika jibu lako chini ya kila swali','Orodha ya Topics mwanzoni inakuwezesha kufika kwenye topic yoyote kwa haraka','Unaweza ku-print kifurushi na kukitumia popote','Jaribu bure: Bible Knowledge na Islamic Knowledge (Form 2) zinapatikana bila malipo'],
 dGo:'Inapakua…',dOk:'Upakuaji umeanza. Angalia sehemu ya Downloads kwenye simu yako.',dWait:'Inapakua tayari, subiri kidogo.',dTimes:'Umebofya mara {n}: faili limepakuliwa mara {n}. Angalia Downloads; nakala moja inatosha.',catH:'Chagua Somo Lako',catP:'Chagua Form, kisha bofya Tazama Zaidi kuona Topics, mfano wa kurasa na jinsi ya kuagiza.',cForm:'Form ',cQ:'Maswali',cPg:'Kurasa',cBuy:'Tazama Zaidi',dTop:'Topics',dTopP:'Topics {n} zilizomo kwenye kifurushi hiki.',dSample:'Tazama Mfano wa Kurasa ›',dSampleP:'Ukurasa wa maswali na ukurasa wa majibu yake',dPq:'Maswali',dPa:'Majibu',dOrder:'Agiza kupitia WhatsApp',dPay:'Utatumiwa maelekezo ya malipo (M-Pesa, Mixx by Yas, Airtel Money) kupitia WhatsApp. PDF inatumwa mara baada ya malipo kuthibitishwa.',dOrderS:'TSh 2,000 · PDF itatumwa WhatsApp',dClose:'Funga',ordMsg:'Habari Elimu Mkononi,\nNaomba kuagiza kifurushi hiki:',islam:' · Kiingereza na Kiswahili',getFree:'Pata Bure',qPh:'Tafuta somo au Topic',qRes:'Matokeo {n} ya "{q}"',qNone:'Hakuna matokeo ya "{q}".',qAsk:'Tuulize kupitia WhatsApp ›',qTop:'Topic: ',shareA:'Share',fWa:'Maswali? WhatsApp 0626 869 909',by:'By Apex Solutions',vis:'Ziara',visU:'Wageni',cp:'© 2026 Apex Solutions · Haki Zote Zimehifadhiwa',shareB:'Share ukurasa huu',copyL:'Nakili kiungo',copied:'Kiungo kimenakiliwa',shareT:'Elimu Mkononi – maswali na majibu ya mitihani ya taifa, Form 2, 4 na 6. Tazama hapa:',dFree:'Pakua Bure (PDF)',dFreeEn:'Pakua Bure – Kiingereza',dFreeSw:'Pakua Bure – Kiswahili',
 msg:'Habari Elimu Mkononi,\nNaomba sample ya maswali.',lForm:'Form',lSubj:'Somo'},
-en:{h1:'Prepare for national exams with confidence',heroP:'Questions from past national exam papers, with answers and explanations, for every subject in Form 2, 4 and 6. Delivered as a PDF straight to your WhatsApp.',st1:'Subjects',st2:'For Every Subject',st3b:'Answers',st3:'With Explanations',
-incH:'What you get:',
+en:{h1:'Prepare for national exams with confidence',heroP:'Practice questions and answers, with explanations, for every subject in Form 2, 4 and 6. Delivered as a PDF straight to your WhatsApp.',st1:'Subjects',st2:'For Every Subject',st3b:'Answers',st3:'With Explanations',
+ctaGo:'Choose your subject ↓',ctaFreeH:'Download a free subject:',ctaNote:'Try it free first, then buy other subjects for TSh 2,000 each.',barQ:'Questions, or want to order?',incH:'What you get:',
 inc:['Questions arranged by topic, an average of 440 (Form 2), 660 (Form 4) and 1,000 (Form 6) questions per subject','Answers with explanations on the page right after each questions page','Space to write your answer under every question','A topic list at the front lets you reach any topic quickly','You can print the pack and use it anywhere','Try it free: Bible Knowledge and Islamic Knowledge (Form 2) are available at no cost'],
 dGo:'Downloading…',dOk:'Download started. Check the Downloads folder on your phone.',dWait:'Already downloading, please wait.',dTimes:'You tapped {n} times: the file was downloaded {n} times. Check Downloads; one copy is enough.',catH:'Choose Your Subject',catP:'Choose a Form, then tap See More to view the topics, sample pages and how to order.',cForm:'Form ',cQ:'Questions',cPg:'Pages',cBuy:'See More',dTop:'Topics',dTopP:'{n} topics covered in this pack.',dSample:'View Sample Pages ›',dSampleP:'A questions page and its answers page',dPq:'Questions',dPa:'Answers',dOrder:'Order on WhatsApp',dPay:'You will receive payment instructions (M-Pesa, Mixx by Yas, Airtel Money) on WhatsApp. The PDF is sent as soon as payment is confirmed.',dOrderS:'TSh 2,000 · PDF will be sent on WhatsApp',dClose:'Close',ordMsg:'Hello Elimu Mkononi,\nI would like to order this pack:',islam:' · English and Kiswahili',getFree:'Get it Free',qPh:'Search a subject or topic',qRes:'{n} results for "{q}"',qNone:'No results for "{q}".',qAsk:'Ask us on WhatsApp ›',qTop:'Topic: ',shareA:'Share',fWa:'Questions? WhatsApp 0626 869 909',by:'By Apex Solutions',vis:'Visits',visU:'Visitors',cp:'© 2026 Apex Solutions · All Rights Reserved',shareB:'Share this page',copyL:'Copy link',copied:'Link copied',shareT:'Elimu Mkononi – national exam questions with answers, Form 2, 4 and 6. See here:',dFree:'Download Free (PDF)',dFreeEn:'Download Free – English',dFreeSw:'Download Free – Kiswahili',
 msg:'Hello Elimu Mkononi,\nPlease send me a sample of questions.',lForm:'Form',lSubj:'Subject'}};
@@ -331,6 +334,7 @@ $('shs').addEventListener('click',e=>{if(e.target===$('shs'))$('shs').classList.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('shs').classList.remove('on')});
 $('shsC').addEventListener('click',async()=>{const u=$('shsU');try{await navigator.clipboard.writeText(u.value)}catch(e){u.select();try{document.execCommand('copy')}catch(_){}}$('shsOk').textContent=t().copied});
 let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,120)});$('qX').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{cf=b.dataset.f;cur=[b.dataset.f,b.dataset.s];hitT='';pk();const dl=$('pk');dl.showModal();try{history.pushState({pk:1},'')}catch(x){}dl.scrollTop=0}));
 ['sgrid'].forEach(g=>$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=[b.dataset.f||cf,b.dataset.s];hitT=b.dataset.h||'';pk();const dl=$('pk');dl.showModal();try{history.pushState({pk:1},'')}catch(x){}dl.scrollTop=0;const on=$('pkL').querySelector('.on');if(on)setTimeout(()=>on.scrollIntoView({block:'center'}),60)}));
 function pkClose(){if($('pk').open){$('pk').close();if(history.state&&history.state.pk){try{history.back()}catch(e){}}}}
 $('pkX').addEventListener('click',pkClose);$('pk').addEventListener('cancel',e=>{e.preventDefault();pkClose()});
