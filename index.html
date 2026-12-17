@@ -366,7 +366,42 @@ render();
 function ignoreNote(h){try{if(window.__ign)return;window.__ign=1;var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;background:#0b3d6e;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:90vw';d.innerHTML=h;var a=function(){document.body.appendChild(d);setTimeout(function(){d.remove()},3000)};if(document.body)a();else document.addEventListener('DOMContentLoaded',a)}catch(e){}}
 function ignoreMe(){try{var q=new URLSearchParams(location.search).get('ignore');var ck=function(v){try{document.cookie='apx_ignore='+(v?'1; max-age=157680000':'; max-age=0')+'; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}};var ls=function(v){try{if(v)localStorage.setItem('apx_ignore','1');else localStorage.removeItem('apx_ignore')}catch(e){}};if(q==='1'){ls(1);ck(1);ignoreNote('Your visits on this site are not counted.')}else if(q==='0'){ls(0);ck(0);ignoreNote('Your visits are counted again.')}var a=false,b=false;try{a=localStorage.getItem('apx_ignore')==='1'}catch(e){}b=/(?:^|; )apx_ignore=1/.test(document.cookie);if(a&&!b)ck(1);else if(b&&!a)ls(1);return a||b}catch(e){return false}}
 ignoreMe();
-function send(kind,label){try{if(ignoreMe())return;var o={site:'elimu',kind:kind};if(label)o.label=String(label).slice(0,80);fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
+function raw(o){try{fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
+var MT=(function(){
+var ua=navigator.userAgent||'',bot=false,sid='',dev='';
+try{bot=/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|^whatsapp\/|telegrambot|python|curl|wget|httpclient|scrapy|phantom|selenium|go-http/i.test(ua)||navigator.webdriver===true}catch(e){}
+try{sid=sessionStorage.getItem('apx_sid')||'';if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem('apx_sid',sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+dev=/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))?'tablet':/Mobi|iPhone|iPod|Android/i.test(ua)?'phone':'computer';
+function chan(tag){var t=tag||'',q='',r='',h=location.hostname;
+ try{q=location.search}catch(e){}
+ try{r=new URL(document.referrer).hostname.replace(/^www\./,'')}catch(e){}
+ if(/^(fb|facebook)/.test(t)||/[?&]fbclid=/.test(q))return'Facebook';
+ if(/^(ig|insta)/.test(t)||/[?&]igshid=/.test(q))return'Instagram';
+ if(/^(wa|whatsapp)/.test(t))return'WhatsApp';
+ if(/^(tt|tiktok)/.test(t))return'TikTok';
+ if(/^(yt|youtube)/.test(t))return'YouTube';
+ if(/facebook|fb\.com|fb\.me/.test(r))return'Facebook';
+ if(/instagram/.test(r))return'Instagram';
+ if(/wa\.me|whatsapp/.test(r))return'WhatsApp';
+ if(/google\./.test(r))return'Google';
+ if(/tiktok/.test(r))return'TikTok';
+ if(/youtube|youtu\.be/.test(r))return'YouTube';
+ if(/(^|\.)t\.co$|twitter|(^|\.)x\.com$/.test(r))return'X';
+ if(!r||r===h)return'Direct';
+ if(/apexsolutionstz\.co\.tz$|github\.io$/.test(r))return'Apex sites';
+ return'Other'}
+function f(o){
+ o.sid=sid;if(bot)o.bot=true;
+ if(o.kind==='visit'){var tag='';try{tag=(new URLSearchParams(location.search).get('src')||new URLSearchParams(location.search).get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_\-]/g,'').slice(0,40)}catch(e){}
+  if(tag)o.tag=tag;o.src=chan(tag);o.dev=dev}
+ return o}
+f.hum=function(cb){if(bot)return;var done=false;try{done=sessionStorage.getItem('apx_hum')==='1'}catch(e){}if(done)return;
+ var ev=['pointerdown','touchstart','keydown','wheel','mousemove'];
+ function go(e){if(e&&e.isTrusted===false)return;ev.forEach(function(n){removeEventListener(n,go,true)});try{sessionStorage.setItem('apx_hum','1')}catch(x){}cb({kind:'hum',sid:sid})}
+ ev.forEach(function(n){addEventListener(n,go,{capture:true,passive:true})})};
+return f})();
+function send(kind,label){try{if(ignoreMe())return;var o={site:'elimu',kind:kind};if(label)o.label=String(label).slice(0,80);raw(MT(o))}catch(e){}}
+MT.hum(function(o){if(ignoreMe())return;o.site='elimu';raw(o)});
 try{if(!sessionStorage.getItem('vc_p')){sessionStorage.setItem('vc_p','1');send('visit')}}catch(e){}
 function lab(){try{return cur?'Form '+cur[0]+' \u00b7 '+cur[1]:''}catch(e){return ''}}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
