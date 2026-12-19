@@ -403,6 +403,8 @@ return f})();
 function send(kind,label){try{if(ignoreMe())return;var o={site:'elimu',kind:kind};if(label)o.label=String(label).slice(0,80);raw(MT(o))}catch(e){}}
 MT.hum(function(o){if(ignoreMe())return;o.site='elimu';raw(o)});
 try{if(!sessionStorage.getItem('vc_p')){sessionStorage.setItem('vc_p','1');send('visit')}}catch(e){}
+/* visit duration: visible seconds this session */
+(function(S){try{var acc=+(sessionStorage.getItem('apx_vt')||0)||0,t=document.visibilityState==='hidden'?0:Date.now(),last=-1;function stop(){if(!t)return;acc+=Date.now()-t;t=0;try{sessionStorage.setItem('apx_vt',String(acc))}catch(e){}var s=Math.round(acc/1000);if(s!==last){last=s;S('leave',String(s))}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')stop();else if(!t)t=Date.now()});addEventListener('pagehide',stop)}catch(e){}})(send);
 function lab(){try{return cur?'Form '+cur[0]+' \u00b7 '+cur[1]:''}catch(e){return ''}}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
  if(t.closest('#sgrid button')){var l=lab();if(l)send('open',l);return}
