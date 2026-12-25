@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elimu · Weka neno la siri</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="../logo.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c2233;background:#1d2b52;font-size:16px;min-height:100vh;min-height:100dvh;padding:9vh 20px 30px;text-align:center}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.br{background:#fff;border-radius:14px;padding:10px 20px 10px 12px;display:inline-flex;gap:11px;align-items:center;text-align:left;line-height:1}.br img{width:44px;height:44px}.br b{display:block;font:700 30px Georgia,serif;color:#1d2b52}.br small{display:block;font-weight:700;font-size:12px;color:#b36b00;margin-top:5px}
+.card{background:#fff;border-radius:18px;padding:26px 22px;margin:30px auto 0;max-width:380px;text-align:left}
+h1{margin:0;font-size:22px;color:#1d2b52}p{line-height:1.5;margin:10px 0 0}label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+.in{width:100%;height:50px;border:1px solid #8d97ab;border-radius:11px;padding:0 14px;font-size:16px;background:#fff}
+.go{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#1d2b52;color:#fff;font-weight:800;margin-top:20px;text-align:center;text-decoration:none;line-height:52px}.go:disabled{opacity:.55}
+.ck{display:flex;align-items:center;gap:9px;font-weight:500;font-size:15px}.ck input{width:20px;height:20px}.er{color:#b3261e;font-weight:600;font-size:14.5px;min-height:1.2em}
+</style></head><body>
+<div class="br"><img src="../logo.png" alt=""><div><b>Elimu</b><small>by Apex Solutions</small></div></div>
+<main class="card"><h1 id="h">Subiri…</h1><p id="t"></p>
+<form id="f" hidden><input id="u" autocomplete="username" hidden><label for="p">Neno la siri (herufi 8 au zaidi)</label><input class="in" id="p" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><label for="q">Rudia neno la siri</label><input class="in" id="q" type="password" autocomplete="new-password" required><label class="ck"><input type="checkbox" id="s"> Onyesha</label><button class="go" id="b">Hifadhi</button><p class="er" id="e" role="alert"></p></form>
+<a class="go" id="a" href="../" hidden>Ingia</a></main>
+<script>
+const $=i=>document.getElementById(i),U='https://pqzjfqyqvbtgoaqkorup.supabase.co/functions/v1/elimu-anza',K='sb_publishable_lTJvAwVOETgnRlwsRXHoLg_4_NeOSTA',code=location.hash.slice(1);
+const M={link:'Link hii si sahihi. Omba link mpya.',expired:'Link hii imeisha muda. Omba link mpya.',short:'Neno la siri liwe na herufi 8 au zaidi.',weak:'Neno la siri ni rahisi kubahatisha. Chagua lingine.',server:'Imeshindikana. Jaribu tena.'};
+async function call(o){const r=await fetch(U,{method:'POST',headers:{'content-type':'application/json',apikey:K},body:JSON.stringify({code,...o})});return [r.ok,await r.json()]}
+function done(u,first){$('f').hidden=true;$('h').textContent=first?'Tayari!':'Neno la siri limeshawekwa';$('t').textContent='Jina lako la mtumiaji ni "'+u+'". Bonyeza Ingia, kisha andika jina hilo na neno lako la siri.';$('a').hidden=false;history.replaceState(null,'',location.pathname)}
+(async()=>{try{const [ok,d]=await call({});if(ok){$('h').textContent='Karibu, '+d.name;$('t').textContent='Jina lako la mtumiaji ni "'+d.username+'". Chagua neno lako la siri.';$('u').value=d.username;$('f').hidden=false;return}if(d.error==='used')return done(d.username,false);$('h').textContent='Samahani';$('t').textContent=M[d.error]&&d.error!=='bad'?M[d.error]:M.link}catch(x){$('h').textContent='Hakuna mtandao';$('t').textContent='Angalia intaneti, kisha fungua link tena.'}})();
+$('s').onchange=()=>['p','q'].forEach(i=>$(i).type=$('s').checked?'text':'password');
+$('f').onsubmit=async v=>{v.preventDefault();$('e').textContent='';const p=$('p').value;if(p.length<8)return $('e').textContent=M.short;if(p!==$('q').value)return $('e').textContent='Maneno ya siri hayafanani.';$('b').disabled=true;$('b').textContent='Subiri…';
+ try{const [ok,d]=await call({password:p});if(ok||d.error==='used')return done(d.username,ok);$('e').textContent=M[d.error]||M.server}catch(x){$('e').textContent=M.server}$('b').disabled=false;$('b').textContent='Hifadhi'};
+</script></body></html>
