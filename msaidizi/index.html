@@ -13,7 +13,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 h1,h2{margin:0;font-size:22px;color:var(--navy)}label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
 .in{width:100%;height:50px;border:1px solid #8d97ab;border-radius:11px;padding:0 14px;font-size:16px;background:#fff}
 .go{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;margin-top:20px}.go.g{background:var(--green)}.go:disabled{opacity:.55;cursor:default}
-.wa{display:flex;align-items:center;justify-content:center;text-decoration:none}.er{color:#b3261e;font-weight:600;font-size:14.5px;margin:12px 0 0;min-height:1.2em}
+.er{color:#b3261e;font-weight:600;font-size:14.5px;margin:12px 0 0;min-height:1.2em}
 .sr{position:relative}.sr svg{position:absolute;left:14px;top:15px;color:var(--mute)}.sr input{padding-left:44px;height:52px;border-radius:14px}
 .tb{display:grid;grid-template-columns:repeat(3,1fr);background:#eef1f8;border-radius:12px;padding:4px;margin:14px 0 16px}.tb button{border:0;background:none;border-radius:9px;min-height:48px;font-weight:800;color:var(--navy)}.tb button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0003}.tb small{display:block;font-size:11px;color:var(--mute)}
 .qi{color:var(--mute);margin:14px 2px}
@@ -29,7 +29,7 @@ dialog{border:0;padding:24px 22px max(26px,env(safe-area-inset-bottom));width:10
 <div class="tb" id="tb"></div><p class="qi" id="qi" aria-live="polite" hidden></p><div id="li"></div>
 <div class="ft"><button id="rb" hidden>Rekodi</button><button id="lo">Toka</button></div></main>
 <dialog id="d" aria-labelledby="dt"><div class="hd"><div><h2 id="dt"></h2><p class="mt" id="dm"></p></div><button class="x" data-c aria-label="Funga">×</button></div>
-<form id="sf"><label for="cp">Namba ya mteja</label><input class="in" id="cp" type="tel" inputmode="tel" autocomplete="off" placeholder="0712 000 000"><label for="pr">Kumbukumbu ya malipo</label><input class="in" id="pr" autocomplete="off" maxlength="60"><button class="go g" id="sb"></button><p class="er" id="de" role="alert"></p><div id="fb" hidden><p class="mt" id="fm"></p><a class="go g wa" id="fw" target="_blank" rel="noopener">Fungua WhatsApp ya mteja</a></div></form></dialog>
+<form id="sf"><label for="cp">Namba ya mteja</label><input class="in" id="cp" type="tel" inputmode="tel" autocomplete="off" placeholder="0712 000 000"><button class="go g" id="sb"></button><p class="er" id="de" role="alert"></p><p class="mt" id="fb" role="status" hidden></p></form></dialog>
 <dialog id="r" aria-labelledby="rt"><div class="hd"><h2 id="rt">Rekodi</h2><button class="x" data-c aria-label="Funga">×</button></div><div id="rl"></div></dialog>
 <script src="supabase-2.45.4.js"></script>
 <script>
@@ -65,16 +65,15 @@ async function load(){const my=++tok;files=null;btn();$('de').textContent='';$('
   if(my!==tok)return;while(cache.size>6)cache.delete(cache.keys().next().value);files=out;btn()}
  catch(e){if(my!==tok)return;$('sb').textContent='Jaribu tena';$('sb').disabled=false;$('de').textContent='PDF haijapatikana. Angalia mtandao, kisha jaribu tena.'}}
 $('li').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;cur={f,e:CAT[f].find(x=>x.n===b.dataset.s)};busy=false;
- $('dt').textContent=cur.e.n+' · Form '+f;$('dm').textContent=`${cur.e.q.toLocaleString('en-US')} Maswali · ${cur.e.p} Kurasa · ${cur.e.f.length>1?'PDF 2 (Kiingereza na Kiswahili)':'PDF'}`;$('cp').value='';$('pr').value='';$('d').showModal();load()};
+ $('dt').textContent=cur.e.n+' · Form '+f;$('dm').textContent=`${cur.e.q.toLocaleString('en-US')} Maswali · ${cur.e.p} Kurasa · ${cur.e.f.length>1?'PDF 2 (Kiingereza na Kiswahili)':'PDF'}`;$('cp').value='';$('d').showModal();load()};
 $('d').onclose=()=>{tok++};
 $('sf').onsubmit=async e=>{e.preventDefault();if(busy)return;if(!files)return load();
- const ph=$('cp').value.replace(/[^\d+]/g,''),ref=$('pr').value.trim();
+ const ph=$('cp').value.replace(/[^\d+]/g,'');
  if(!/^(\+?255|0)[67]\d{8}$/.test(ph)){$('de').textContent='Andika namba sahihi ya mteja, mfano 0712 000 000.';$('cp').focus();return}
- if(!ref){$('de').textContent='Andika kumbukumbu ya malipo.';$('pr').focus();return}
- $('de').textContent='';$('fb').hidden=true;busy=true;btn();const id=crypto.randomUUID(),row={share_id:id,form:+cur.f,subject:cur.e.n,customer_phone:ph,payment_ref:ref},fs=files,log=async ev=>{const {error}=await sb.from('elimu_shares').insert({...row,event:ev});return !error};
+ $('de').textContent='';$('fb').hidden=true;busy=true;btn();const id=crypto.randomUUID(),row={share_id:id,form:+cur.f,subject:cur.e.n,customer_phone:ph},fs=files,log=async ev=>{const {error}=await sb.from('elimu_shares').insert({...row,event:ev});return !error};
  let ok=true;
  const save=async why=>{for(const f of fs){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-  $('fw').href='https://wa.me/'+ph.replace(/^\+/,'').replace(/^0/,'255');$('fm').textContent=(why?'Browser hii haiwezi kutuma PDF moja kwa moja ('+why+'). ':'')+(fs.length>1?'PDF 2 zimepakuliwa':'PDF imepakuliwa')+' kwenye simu. Fungua WhatsApp ya mteja, bonyeza alama ya kuambatisha, chagua Document, kisha chagua PDF.';$('fb').hidden=false;$('fb').scrollIntoView({block:'end'});return log('downloaded')};
+  $('fb').textContent=(fs.length>1?'PDF 2 zimepakuliwa':'PDF imepakuliwa')+' kwenye simu.'+(why?' ('+why+')':'');$('fb').hidden=false;return log('downloaded')};
  try{if(canShare()){const s=navigator.share({files:fs});const first=log('opened');await s;await first;ok=await log('shared');$('d').close()}
   else ok=await save('');
   if(!ok)alert('PDF iko tayari, lakini rekodi haijahifadhiwa. Mjulishe msimamizi.')}
@@ -84,6 +83,6 @@ $('rb').onclick=async()=>{$('rl').innerHTML='<p class="mt">Inapakia…</p>';$('r
  if(error){$('rl').innerHTML='<p class="er">Imeshindikana kupakia rekodi.</p>';return}
  const m=new Map();data.forEach(r=>{const o=m.get(r.share_id);if(!o)m.set(r.share_id,{...r});else if(r.event!=='opened')o.event=r.event});
  const E={opened:'Ilifunguliwa, haijathibitishwa',shared:'Imetumwa kwenye app',downloaded:'Imepakuliwa'};
- $('rl').innerHTML=[...m.values()].map(r=>`<div class="rc"><b>${esc(r.subject)} · Form ${r.form}</b><br>${esc(r.customer_phone)} · ${esc(r.payment_ref)}<br><span class="mt">${new Date(r.created_at).toLocaleString('en-GB',{timeZone:'Africa/Dar_es_Salaam',dateStyle:'medium',timeStyle:'short'})} · ${E[r.event]}</span></div>`).join('')||'<p class="mt">Hakuna rekodi bado.</p>'};
+ $('rl').innerHTML=[...m.values()].map(r=>`<div class="rc"><b>${esc(r.subject)} · Form ${r.form}</b><br>${esc(r.customer_phone)}${r.payment_ref?' · '+esc(r.payment_ref):''}<br><span class="mt">${new Date(r.created_at).toLocaleString('en-GB',{timeZone:'Africa/Dar_es_Salaam',dateStyle:'medium',timeStyle:'short'})} · ${E[r.event]}</span></div>`).join('')||'<p class="mt">Hakuna rekodi bado.</p>'};
 enter();
 </script></body></html>
